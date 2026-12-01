@@ -1,0 +1,20 @@
+From: Transportadora Entregas <naoresponda@entregas-rapidas.example>
+To: cliente@email.test
+Subject: Sua encomenda está retida
+Date: Wed, 11 Nov 2026 09:15:00 -0300
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html>
+<head><title>Aviso</title><style>p { color: red; }</style></head>
+<body>
+<script>window.executou = true;</script>
+<img src="https://rastreio.example/pixel.png" alt="">
+<h1>Encomenda retida</h1>
+<p>Olá! Sua encomenda está parada e precisa de uma taxa de <b>R$ 12,90</b>.</p>
+<p>Pague pelo site oficial: <a href="http://192.168.10.5/pagar-taxa">https://www.transportadora.com.br/rastreio</a></p>
+<ul><li>Prazo: 24 horas</li><li>Pagamento por Pix</li></ul>
+<p><a href="mailto:ajuda@entregas-rapidas.example">Fale conosco</a></p>
+</body>
+</html>

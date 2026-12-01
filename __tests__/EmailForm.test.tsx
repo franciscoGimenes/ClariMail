@@ -163,7 +163,7 @@ test("em erro da API mostra mensagem amigável e não navega", async () => {
 test("mostra a nota de privacidade logo depois do botão Analisar", () => {
   render(<EmailForm />);
   const nota = screen.getByText(
-    "O ClariMail não guarda o seu e-mail. Para a análise, o texto é enviado ao Google Gemini. Evite colar senhas, números de cartão ou documentos.",
+    "O ClariMail não guarda o seu e-mail. O arquivo .eml é lido no seu navegador, e só o texto vai para a análise, feita pelo Google Gemini. Evite enviar senhas, números de cartão ou documentos.",
   );
   expect(botao().nextElementSibling).toBe(nota.parentElement);
   expect(screen.queryByText(/Nenhum e-mail fica armazenado/)).toBeNull();

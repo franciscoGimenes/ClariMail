@@ -49,7 +49,8 @@ test("não menciona itens fora do escopo da sprint", () => {
     "DMARC",
     "Para empresas",
     "Entrar",
-    "Enviar arquivo",
+    // "Enviar arquivo .eml" entrou na História 7; o print ainda não.
+    "Enviar print",
   ]) {
     expect(text).not.toContain(forbidden);
   }

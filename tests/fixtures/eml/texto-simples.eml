@@ -1,0 +1,20 @@
+From: "Seu Banco" <avisos@seubanco-atendimento.example>
+To: cliente@email.test
+Subject: =?UTF-8?Q?Sua_conta_ser=C3=A1_bloqueada_hoje?=
+Date: Tue, 10 Nov 2026 14:30:00 -0300
+Message-ID: <ficticio-1@seubanco-atendimento.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Prezado cliente,
+
+Identificamos uma compra suspeita no seu cart=C3=A3o. Para cancelar, confirme=
+ seus dados agora mesmo:
+
+https://seubanco-atendimento.example/confirmar
+
+Se n=C3=A3o confirmar em 24 horas, sua conta ser=C3=A1 bloqueada.
+
+Atenciosamente,
+Central de Seguran=C3=A7a

@@ -4,7 +4,7 @@ O ClariMail é uma plataforma web que identifica e-mails de golpe (phishing) e e
 
 O público principal são pessoas com pouca familiaridade com tecnologia, em especial adultos mais velhos e idosos. Por isso a interface é toda em português do Brasil, com letras grandes, bom contraste e linguagem sem termos técnicos.
 
-**Privacidade:** o ClariMail não guarda o e-mail nem registra o texto em logs. Para a análise, o texto é enviado ao Google Gemini. No plano gratuito, o Google pode usar o conteúdo enviado para melhorar os produtos dele, por isso a tela pede para a pessoa evitar colar senhas, números de cartão ou documentos.
+**Privacidade:** o ClariMail não guarda o e-mail nem registra o texto em logs. Para a análise, o texto é enviado ao Google Gemini. No plano gratuito, o Google pode usar o conteúdo enviado para melhorar os produtos dele, por isso a tela pede para a pessoa evitar colar senhas, números de cartão ou documentos. O arquivo .eml enviado é lido no próprio navegador e nunca vai para o servidor: só o texto montado a partir dele segue para a análise.
 
 Projeto acadêmico da disciplina de Métodos Ágeis, desenvolvido com Scrum.
 
@@ -12,6 +12,7 @@ Projeto acadêmico da disciplina de Métodos Ágeis, desenvolvido com Scrum.
 
 - [Next.js](https://nextjs.org) (App Router) com TypeScript
 - Tailwind CSS
+- [postal-mime](https://github.com/postalsys/postal-mime) para ler arquivos .eml no navegador
 - API gratuita do Google Gemini (`@google/genai`), chamada apenas pelo servidor
 - Vitest e Testing Library para testes unitários
 - Deploy na Vercel
