@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# dados de idioma baixados pelo tesseract.js (npm run ocr-prints)
+*.traineddata

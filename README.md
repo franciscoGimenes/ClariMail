@@ -4,7 +4,7 @@ O ClariMail é uma plataforma web que identifica e-mails de golpe (phishing) e e
 
 O público principal são pessoas com pouca familiaridade com tecnologia, em especial adultos mais velhos e idosos. Por isso a interface é toda em português do Brasil, com letras grandes, bom contraste e linguagem sem termos técnicos.
 
-**Privacidade:** o ClariMail não guarda o e-mail nem registra o texto em logs. Para a análise, o texto é enviado ao Google Gemini. No plano gratuito, o Google pode usar o conteúdo enviado para melhorar os produtos dele, por isso a tela pede para a pessoa evitar colar senhas, números de cartão ou documentos. O arquivo .eml enviado é lido no próprio navegador e nunca vai para o servidor: só o texto montado a partir dele segue para a análise.
+**Privacidade:** o ClariMail não guarda o e-mail nem registra o texto em logs. Para a análise, o texto é enviado ao Google Gemini. No plano gratuito, o Google pode usar o conteúdo enviado para melhorar os produtos dele, por isso a tela pede para a pessoa evitar colar senhas, números de cartão ou documentos. O arquivo .eml e o print enviados são lidos no próprio navegador e nunca vão para o servidor: só o texto extraído deles segue para a análise.
 
 Projeto acadêmico da disciplina de Métodos Ágeis, desenvolvido com Scrum.
 
@@ -13,6 +13,7 @@ Projeto acadêmico da disciplina de Métodos Ágeis, desenvolvido com Scrum.
 - [Next.js](https://nextjs.org) (App Router) com TypeScript
 - Tailwind CSS
 - [postal-mime](https://github.com/postalsys/postal-mime) para ler arquivos .eml no navegador
+- [tesseract.js](https://github.com/naptha/tesseract.js) para ler o texto de prints (OCR) no navegador
 - API gratuita do Google Gemini (`@google/genai`), chamada apenas pelo servidor
 - Vitest e Testing Library para testes unitários
 - Deploy na Vercel
@@ -44,6 +45,7 @@ Abra [http://localhost:3000](http://localhost:3000) no navegador.
 | `npm test` | Roda os testes unitários uma vez |
 | `npm run test:watch` | Roda os testes em modo observação |
 | `npm run fixtures` | Analisa os e-mails de exemplo de `tests/fixtures/emails` e mostra nota e veredito (`-- --sim` força a simulação) |
+| `npm run ocr-prints` | Roda a leitura de texto real (OCR) nos prints de `tests/fixtures/prints` e mostra o texto extraído |
 | `npm run build` | Gera a versão de produção |
 | `npm start` | Sobe a versão de produção (depois do build) |
 

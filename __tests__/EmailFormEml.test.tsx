@@ -45,16 +45,17 @@ async function enviar(arquivo: File) {
 }
 
 describe("abas", () => {
-  test("tablist com duas abas, a primeira selecionada e ligada ao seu painel", () => {
+  test("tablist com as três abas, a primeira selecionada e ligada ao seu painel", () => {
     render(<EmailForm />);
     const lista = screen.getByRole("tablist", { name: "Como enviar o e-mail" });
     const abas = within(lista).getAllByRole("tab");
-    expect(abas.map((a) => a.textContent)).toEqual(["Colar texto", "Enviar arquivo .eml"]);
+    expect(abas.map((a) => a.textContent)).toEqual(["Colar texto", "Enviar arquivo .eml", "Enviar print"]);
     expect(abas[0].getAttribute("aria-selected")).toBe("true");
     expect(abas[1].getAttribute("aria-selected")).toBe("false");
     // só a aba ativa entra na ordem do Tab
     expect(abas[0].tabIndex).toBe(0);
     expect(abas[1].tabIndex).toBe(-1);
+    expect(abas[2].tabIndex).toBe(-1);
 
     const painel = screen.getByRole("tabpanel");
     expect(painel.id).toBe(abas[0].getAttribute("aria-controls"));
@@ -73,15 +74,19 @@ describe("abas", () => {
     expect(document.activeElement).toBe(eml);
     expect(screen.getByRole("tabpanel").getAttribute("aria-labelledby")).toBe(eml.id);
 
-    // dá a volta
+    const print = aba(/Enviar print/);
     fireEvent.keyDown(eml, { key: "ArrowRight" });
+    expect(document.activeElement).toBe(print);
+
+    // dá a volta
+    fireEvent.keyDown(print, { key: "ArrowRight" });
     expect(document.activeElement).toBe(colar);
     fireEvent.keyDown(colar, { key: "ArrowLeft" });
-    expect(document.activeElement).toBe(eml);
-    fireEvent.keyDown(eml, { key: "Home" });
+    expect(document.activeElement).toBe(print);
+    fireEvent.keyDown(print, { key: "Home" });
     expect(colar.getAttribute("aria-selected")).toBe("true");
     fireEvent.keyDown(colar, { key: "End" });
-    expect(eml.getAttribute("aria-selected")).toBe("true");
+    expect(print.getAttribute("aria-selected")).toBe("true");
   });
 
   test("o texto colado continua lá ao voltar para a aba", () => {

@@ -16,6 +16,7 @@ import {
   MailIcon,
   UploadIcon,
 } from "@/components/icons";
+import PainelPrint from "@/components/PainelPrint";
 import { MENSAGENS_EML, formatarRemetente, lerArquivoEml, type EmlLido } from "@/lib/eml";
 import {
   MENSAGEM_LIMITE_DIARIO,
@@ -37,12 +38,13 @@ const TEMPO_LIMITE_MS = 12_000; // 10 s da análise + folga de rede
 const numero = new Intl.NumberFormat("pt-BR");
 
 /*
- * Abas de entrada. Para a História 8 ("Enviar print"), basta acrescentar
- * { id: "print", rotulo: "Enviar print" } aqui e o painel correspondente.
+ * Abas de entrada. Para uma nova forma de envio, acrescente a aba aqui e o
+ * painel correspondente no formulário.
  */
 const ABAS = [
   { id: "colar", rotulo: "Colar texto" },
   { id: "eml", rotulo: "Enviar arquivo .eml" },
+  { id: "print", rotulo: "Enviar print" },
 ] as const;
 type IdAba = (typeof ABAS)[number]["id"];
 
@@ -58,9 +60,11 @@ export default function EmailForm() {
   // Texto de cada aba, só em memória (nunca em storage, URL ou log).
   const [textoColado, setTextoColado] = useState("");
   const [textoEml, setTextoEml] = useState("");
+  const [textoPrint, setTextoPrint] = useState("");
   const [estadoEml, setEstadoEml] = useState<EstadoEml>({ fase: "vazio" });
   const [arrastando, setArrastando] = useState(false);
-  const emailText = aba === "eml" ? textoEml : textoColado;
+  const emailText =
+    aba === "eml" ? textoEml : aba === "print" ? textoPrint : textoColado;
   const [analisando, setAnalisando] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
   // Análises que ainda restam hoje (null = ainda não sabemos).
@@ -424,6 +428,26 @@ export default function EmailForm() {
         </p>
       </div>
 
+      <div
+        role="tabpanel"
+        id={`${abasId}-painel-print`}
+        aria-labelledby={`${abasId}-aba-print`}
+        hidden={aba !== "print"}
+        className="pt-4"
+      >
+        <PainelPrint
+          texto={textoPrint}
+          onTexto={(novo) => {
+            setTextoPrint(novo);
+            if (aviso) setAviso(null);
+          }}
+          analisando={analisando}
+          descricaoExtra={`${aviso ? `${avisoId} ` : ""}${privacyId}`}
+          invalido={Boolean(aviso) && aba === "print"}
+          contador={(id) => <Contador id={id} tamanho={textoPrint.length} />}
+        />
+      </div>
+
       {aviso ? (
         <p
           id={avisoId}
@@ -480,15 +504,19 @@ export default function EmailForm() {
       >
         <LockIcon className="mt-0.5 size-5 shrink-0" />
         <span>
-          O ClariMail não guarda o seu e-mail. O arquivo .eml é lido no seu
-          navegador, e só o texto vai para a análise, feita pelo Google
-          Gemini. Evite enviar senhas, números de cartão ou documentos.
+          O ClariMail não guarda o seu e-mail. O arquivo .eml e o print são
+          lidos no seu navegador, e só o texto vai para a análise, feita pelo
+          Google Gemini. Evite enviar senhas, números de cartão ou documentos.
         </span>
       </p>
 
       {!temConteudo && !esgotado ? (
         <p className="mt-2 text-base text-ink-soft">
-          {aba === "eml" ? "Escolha o arquivo .eml para podermos analisar." : MENSAGENS_VALIDACAO.vazio}
+          {aba === "eml"
+            ? "Escolha o arquivo .eml para podermos analisar."
+            : aba === "print"
+              ? "Escolha o print do e-mail para podermos analisar."
+              : MENSAGENS_VALIDACAO.vazio}
         </p>
       ) : null}
     </form>
