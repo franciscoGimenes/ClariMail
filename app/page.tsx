@@ -1,6 +1,8 @@
+import Link from "next/link";
 import EmailForm from "@/components/EmailForm";
-import { CheckIcon } from "@/components/icons";
+import { ArrowRightIcon, CheckIcon, LightbulbIcon } from "@/components/icons";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { DICAS_PREVIA } from "@/lib/dicas";
 
 const benefits = [
   "Veredito claro: golpe, suspeito ou seguro",
@@ -47,7 +49,11 @@ export default function Home() {
             </h1>
           </div>
 
-          <div className="rounded-card border border-border bg-surface p-5 shadow-[0_8px_24px_rgba(14,21,37,0.06)] sm:p-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+          {/* id "analisar": destino do botão "Analisar um e-mail parecido" da página /dicas */}
+          <div
+            id="analisar"
+            className="scroll-mt-6 rounded-card border border-border bg-surface p-5 shadow-[0_8px_24px_rgba(14,21,37,0.06)] sm:p-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start"
+          >
             <EmailForm />
           </div>
 
@@ -97,6 +103,42 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section aria-labelledby="dicas-golpes" className="border-t border-border">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+            <h2
+              id="dicas-golpes"
+              className="flex items-center gap-3 text-3xl font-semibold text-ink"
+            >
+              <LightbulbIcon className="size-8 shrink-0 text-accent" />
+              Dicas contra golpes
+            </h2>
+            <p className="mt-3 text-xl text-ink-soft">
+              Conheça os golpes mais comuns por e-mail e aprenda a reconhecê-los
+              sozinho.
+            </p>
+            <ul className="mt-8 grid gap-6 md:grid-cols-3">
+              {DICAS_PREVIA.map((dica) => (
+                <li
+                  key={dica.id}
+                  className="rounded-card border border-border bg-surface p-6"
+                >
+                  <h3 className="text-xl font-semibold text-ink">
+                    {dica.titulo}
+                  </h3>
+                  <p className="mt-2 text-ink-soft">{dica.comoChega}</p>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/dicas"
+              className="mt-8 inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-button bg-accent px-6 text-lg font-semibold text-white transition-colors hover:bg-accent-hover sm:w-auto"
+            >
+              Ver todas as dicas
+              <ArrowRightIcon className="size-5 shrink-0" />
+            </Link>
           </div>
         </section>
       </main>

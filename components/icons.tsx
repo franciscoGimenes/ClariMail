@@ -90,3 +90,35 @@ export function LockIcon(props: IconProps) {
     </BaseIcon>
   );
 }
+
+export function LightbulbIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M9 18h6" />
+      <path d="M10 21h4" />
+      <path d="M12 3a6 6 0 0 0-3.8 10.6c.6.5 1 1.3 1 2.1V16h5.6v-.3c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3Z" />
+    </BaseIcon>
+  );
+}
+
+export function MailIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
+    </BaseIcon>
+  );
+}
+
+export function LifeBuoyIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="3.5" />
+      <path d="m5.6 5.6 3.9 3.9" />
+      <path d="m14.5 14.5 3.9 3.9" />
+      <path d="m18.4 5.6-3.9 3.9" />
+      <path d="m9.5 14.5-3.9 3.9" />
+    </BaseIcon>
+  );
+}
