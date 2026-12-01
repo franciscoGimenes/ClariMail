@@ -1,0 +1,37 @@
+From: Financeiro <cobranca@contas-pendentes.example>
+To: cliente@email.test
+Subject: Boleto em atraso
+Date: Thu, 12 Nov 2026 08:00:00 -0300
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="LIMITE-FICTICIO"
+
+--LIMITE-FICTICIO
+Content-Type: multipart/alternative; boundary="ALT-FICTICIO"
+
+--ALT-FICTICIO
+Content-Type: text/plain; charset=UTF-8
+
+Sua fatura está em atraso. Pague o boleto em anexo hoje para evitar o corte.
+Segunda via: https://contas-pendentes.example/segunda-via
+
+--ALT-FICTICIO
+Content-Type: text/html; charset=UTF-8
+
+<p>Sua fatura está em atraso. Pague o boleto em anexo hoje para evitar o corte.</p>
+<p><a href="https://contas-pendentes.example/segunda-via">Segunda via</a></p>
+
+--ALT-FICTICIO--
+
+--LIMITE-FICTICIO
+Content-Type: application/pdf; name="boleto-novembro.pdf"
+Content-Disposition: attachment; filename="boleto-novembro.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKJSBhcnF1aXZvIGZpY3RpY2lvIGRlIHRlc3RlCg==
+
+--LIMITE-FICTICIO
+Content-Type: text/plain; name="leia-me.txt"
+Content-Disposition: attachment; filename="leia-me.txt"
+
+CONTEUDO-SECRETO-DO-ANEXO
+--LIMITE-FICTICIO--
